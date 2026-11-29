@@ -20,6 +20,14 @@ code that changes it.
 | [open-source.md](open-source.md) | Licence, community files, contributions, versioning and releases. |
 | [roadmap.md](roadmap.md) | Milestones, deliverables, acceptance criteria and migration. |
 
+## Reference machine
+
+Defaults and examples in these documents are set for the reference machine in
+[`../architecture/README.md`](../architecture/README.md#reference-machine): a Dell Precision Tower
+7810 with one Xeon E5-2680 v3 (12 cores, 24 threads), 62 GiB usable system memory and an RTX 3060
+with 12 GB, on Linux with Ollama. Results from other machines are welcome, but only this machine
+is tested by the maintainers.
+
 ## Mapping from architecture to code
 
 | Architecture component | Package or app |
@@ -28,9 +36,10 @@ code that changes it.
 | Dataset management | `packages/core` (coverage, fingerprint), `packages/store`, `apps/web` |
 | Model provider gateway | `packages/providers` |
 | Machine profiler | `packages/profiler` |
-| Run orchestration | `packages/runner` |
+| Cooperation | `packages/cooperation` |
+| Run orchestration | `packages/runner` (including the memory fit check) |
 | Scoring | `packages/core` |
 | Result store | `packages/store` |
-| Analysis and comparison | `packages/core` (metrics, comparability), `apps/web` |
+| Analysis and comparison | `packages/core` (metrics, pair metrics, memory estimate, comparability), `apps/web` |
 | Reporting | `packages/report` |
 | Interfaces | `apps/web`, `apps/server`, `apps/cli` |

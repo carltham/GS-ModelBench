@@ -17,10 +17,11 @@
 ### Studies
 | Method | Path | Purpose |
 |---|---|---|
+| GET | `/api/patterns/templates` | The pattern templates shipped with `packages/cooperation`. |
 | GET | `/api/studies` | List studies with summary: cases, campaigns, last run. |
 | POST | `/api/studies` | Create a study. |
 | GET | `/api/studies/:study` | Study with all versions. |
-| PUT | `/api/studies/:study` | Change a study. A changed task adds a study version. |
+| PUT | `/api/studies/:study` | Change a study. A changed task adds a study version. A changed pattern adds a pattern version. Patterns are checked with `validatePattern`. |
 
 ### Datasets
 | Method | Path | Purpose |
@@ -37,18 +38,21 @@
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/api/providers` | Configured providers and whether they are reachable. |
-| GET | `/api/providers/:provider/models` | Models available, with variants. |
+| GET | `/api/providers/:provider/models` | Models available, with variants, file sizes and layer counts. |
+| GET | `/api/providers/:provider/loaded` | Models loaded now, with size, graphics memory and observed placement. |
+| GET | `/api/machine` | Machine profile now: processor, free system memory and swap, graphics card and free graphics memory. |
+| POST | `/api/fit` | Body: setups, context sizes and placements. Memory fit for each, without loading anything. |
 
 ### Campaigns and runs
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/api/campaigns/plan` | Plan only: runs, calls, estimated duration. Writes nothing. |
-| POST | `/api/campaigns` | Create the campaign and queue its runs. |
+| POST | `/api/campaigns/plan` | Plan only: runs, added baselines, memory fits, calls, requests per remote provider, estimated duration. Writes nothing. |
+| POST | `/api/campaigns` | Create the campaign and queue its runs. Body may list runs whose failed memory fit is overridden. |
 | GET | `/api/studies/:study/campaigns` | Campaigns of a study. |
 | GET | `/api/campaigns/:campaign` | Campaign with each run's displayed metrics. |
 | PUT | `/api/campaigns/:campaign/conclusion` | Store or replace the conclusion. |
 | GET | `/api/runs/:run` | Run, with machine profile and scoring versions. |
-| GET | `/api/runs/:run/calls` | Calls, filterable by case, state, field value. Paged. |
+| GET | `/api/runs/:run/calls` | Calls with their steps, filterable by case, state, field value, step and role. Paged. |
 | GET | `/api/runs/:run/scores/:version` | One scoring version. |
 | POST | `/api/runs/:run/pause` | Pause. |
 | POST | `/api/runs/:run/resume` | Resume. |
@@ -62,6 +66,8 @@
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/api/compare?runs=a,b,c` | Metrics side by side, with comparability warnings. |
+| GET | `/api/campaigns/:campaign/pairs` | Each pair against its baselines: accuracy gain, latency cost, review effect, co-loading cost. |
+| GET | `/api/campaigns/:campaign/placements` | Latency, throughput and measured memory per model and placement. |
 | POST | `/api/campaigns/:campaign/report` | Generate the Markdown report and SVG charts. |
 | GET | `/api/campaigns/:campaign/report/*` | Read the generated files. |
 

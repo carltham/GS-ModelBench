@@ -1,0 +1,19 @@
+{
+  "tested": "2026-11-16T11-38-12-288Z",
+  "host": "http://localhost:11434",
+  "repeats": 3,
+  "numCtx": 4096,
+  "models": [
+    "qwen3.5:2b",
+    "qwen3.5:4b",
+    "qwen2.5-coder:3b",
+    "llama3.2:3b",
+    "gemma3:4b",
+    "phi4-mini",
+    "granite3.3:2b",
+    "qwen3:4b",
+    "mistral:7b"
+  ],
+  "inProgress": null,
+  "report": []
+}

@@ -5,7 +5,10 @@ Every number below was measured on this machine. Nothing here is estimated from 
 
 ## Method
 
-Benchmark script: `/tmp/bench-ctx.mjs` (outside the repo, not part of the evaluation suite).
+Benchmark script: `/tmp/bench-ctx.mjs` (outside the repo, not part of the evaluation suite). That
+script was lost. [`scripts/bench-levers.mjs`](../../scripts/bench-levers.mjs) re-implements this
+method so the measurements can be repeated. The original prompt is not known exactly; the new
+script records the prompt token count for each leg.
 Per call: one fixed 53-token classification prompt, `format: "json"`, `temperature: 0`,
 `num_predict: 60`, `think: false`, 15 output tokens, 20 calls per leg, median and p95 over those
 20 calls. The model is unloaded (`keep_alive: 0`) between legs so each leg pays its own load cost.

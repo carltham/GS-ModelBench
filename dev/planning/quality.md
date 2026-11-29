@@ -13,13 +13,15 @@
 
 | Level | Tool | Scope | Target |
 |---|---|---|---|
-| Unit | Vitest | `packages/core`: parsing, scoring, metrics, Wilson intervals, coverage, fingerprint, comparability, re-score eligibility | 90% line coverage |
+| Unit | Vitest | `packages/core`: parsing, scoring of final and step answers, metrics, pair metrics, memory estimate and fit, pattern validation, Wilson intervals, coverage, fingerprint, comparability, re-score eligibility | 90% line coverage |
+| Unit | Vitest | `packages/cooperation` with a fake provider: each template pattern, skipped steps, `answer-or-pass`, an error mid-pattern, the shared call time limit | every step output kind |
+| Unit | Vitest | `packages/profiler` on fixture `/proc` and `nvidia-smi` outputs: memory, swap, physical cores, observed placement, each disturbance check | every check |
 | Unit | Vitest | `packages/store` on temporary folders: atomic writes, cut-off last line, locking, export and import | 85% |
-| Integration | Vitest + stub provider | `packages/providers`: both adapters, streaming, timeouts, server errors | all adapter methods |
-| Integration | Vitest + stub provider | `packages/runner`: full run, pause, resume, cancel, crash recovery, failure after errors, re-score | all run statuses |
+| Integration | Vitest + stub provider | `packages/providers`: both adapters, streaming, timeouts, server errors, `num_gpu` and `keep_alive` options, `loaded()` | all adapter methods |
+| Integration | Vitest + stub provider | `packages/runner`: full run, single and pair, baselines added, fit refused and overridden, server keeping only one model, eviction and spill detected, pause, resume, cancel, crash recovery, failure after errors, re-score | all run statuses |
 | Integration | Vitest + `fastify.inject` | `apps/server`: every endpoint, validation errors, event stream with `Last-Event-ID` | every endpoint |
 | Component | Vitest + Angular testing | `apps/web`: tables, interval bars, warnings, forms | key components |
-| End to end | Playwright | Server + GUI + stub provider: create study, import cases, freeze, plan, run, watch live, compare, re-score, export | the seven workflows in [`workflows.md`](../architecture/workflows.md) |
+| End to end | Playwright | Server + GUI + stub provider: create study, import cases, freeze, check memory fit, plan a pair campaign, run, watch live, compare pairs with members, re-score, export | the eight workflows in [`workflows.md`](../architecture/workflows.md) |
 
 ## Golden test
 
@@ -46,3 +48,9 @@ GitHub Actions, on every pull request and on pushes to `main`:
   once a week.
 - A pull request can only be merged when all steps pass.
 - No test in CI talks to a real model server.
+
+## Hardware check
+
+Before each release from `0.4.0` on, the maintainer runs the M3 acceptance campaign on the
+reference machine and attaches the report to the release. This is the only test of real
+placement, memory use and co-loading. It is not part of CI.

@@ -18,7 +18,8 @@
 | Result store | JSON and JSON Lines files on disk | Readable without the app, easy to share and review in git. |
 | Command line | `commander` | Widely used, small, typed. |
 | First model server | Ollama | Used by the existing study. |
-| Second model server | OpenAI-compatible endpoints | One adapter covers llama.cpp server, vLLM and LM Studio. |
+| Second model server | OpenAI-compatible endpoints | One adapter covers llama.cpp server, vLLM and LM Studio, and remote services such as Abacus RouteLLM for remote pair members. |
+| Reference platform | Linux, NVIDIA graphics card, `nvidia-smi` | The reference machine. Memory and processor details come from `/proc`. |
 | Package management | npm workspaces | Built into Node.js, no extra tool. |
 | TypeScript builds | `tsc` project references for packages, Angular CLI for the GUI | No extra bundler for Node.js code. |
 | Unit and integration tests | Vitest | Fast, ES-module native. Angular's default test runner. |
@@ -39,7 +40,8 @@ apps/
 packages/
   core/             domain schemas, parsing, scoring, metrics, uncertainty, coverage, comparability
   providers/        model provider gateway: Ollama, OpenAI-compatible
-  profiler/         machine profiler and disturbance detection
+  profiler/         machine profiler, memory and placement observation, disturbance detection
+  cooperation/      runs one case through a model setup: single, or a pair following a pattern
   store/            result store on files, locking, import, export, migration
   runner/           run planning, queue, execution, pause, resume, cancel
   report/           Markdown reports and SVG charts
@@ -50,7 +52,7 @@ dev/
   architecture/     what the system does
   planning/         how it is built
 legacy/
-  classifier-evaluation/   the original scripts, until milestone M6 removes them
+  classifier-evaluation/   the original scripts, until milestone M7 removes them
 ```
 
 ## Dependency rules
@@ -62,7 +64,10 @@ flowchart BT
   profiler --> core
   store --> core
   report --> core
+  cooperation --> core
+  cooperation --> providers
   runner --> core
+  runner --> cooperation
   runner --> providers
   runner --> profiler
   runner --> store

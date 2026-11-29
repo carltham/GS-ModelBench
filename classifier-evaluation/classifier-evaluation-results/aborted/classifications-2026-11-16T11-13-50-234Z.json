@@ -1,0 +1,17 @@
+{
+  "tested": "2026-11-16T11-13-50-234Z",
+  "host": "http://localhost:11434",
+  "repeats": 1,
+  "numCtx": 4096,
+  "models": [
+    "qwen3.5:2b",
+    "qwen3.5:4b"
+  ],
+  "inProgress": {
+    "model": "qwen3.5:2b",
+    "casesDone": 76,
+    "casesTotal": 150,
+    "updated": "2026-11-16T11:15:52.407Z"
+  },
+  "report": []
+}
