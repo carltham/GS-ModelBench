@@ -65,8 +65,8 @@ Plans and executes runs.
 - **Fit check:** before a run starts, check each setup's memory fit. Refuse a setup that does not
   fit, unless the user overrides it, and record the estimate with the run.
 - **Execute:** for each run, load every member with its requested placement, warm each one up,
-  then send each case the configured number of times through Cooperation. Store every call as
-  soon as it completes. Unload all members when the run ends.
+  then send each case the configured number of times through the input handlers and
+  Cooperation. Store every call as soon as it completes. Unload all members when the run ends.
 - **Control:** pause, resume, cancel and retry failed calls. A cancelled or crashed run can be
   resumed from where it stopped.
 - **Progress:** report live progress with calls done, calls remaining, running metrics and
@@ -122,3 +122,19 @@ Produces documents to keep and share.
 Two ways in, with the same capabilities.
 - **GUI:** browse studies, edit datasets, plan and watch runs, and explore and compare results.
 - **Command line:** the same functions, for scripts and automated use.
+
+## 12. Text handler
+Prepares text input.
+- Pass a text to the model setup as it is.
+
+## 13. Image handler
+Prepares image input.
+- Pass an image to the model setup, one image per page.
+
+## 14. PDF handler
+Turns a PDF into input for the other handlers.
+- Pass each page that has a text layer to the Text handler.
+- Turn each page without a text layer into an image and pass it to the Image handler.
+
+Handlers are chained: the output of one is the input of the next. Adding a handler for a new kind
+of input requires no change elsewhere.

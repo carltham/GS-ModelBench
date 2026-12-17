@@ -61,6 +61,9 @@ The source of these requirements is [`../Changes-To-Evaluation.md`](../Changes-T
    and checked. A model that spills from the graphics card into system memory is reported, not
    hidden in slower timings.
 10. **Same functions, any interface.** Everything the GUI can do, the command line can also do.
+11. **A dumb box.** The system does not know whether material is sensitive. It reads what it is
+    pointed at, sends to the model servers it is given and stores where it is told. Handling
+    sensitive material is the user's responsibility.
 
 ## Overview
 
@@ -71,7 +74,8 @@ flowchart LR
   UI --> Datasets[Dataset management]
   UI --> Runner[Run orchestration]
   UI --> Compare[Analysis and comparison]
-  Runner --> Coop[Cooperation]
+  Runner --> Handlers[Input handlers<br/>text, image, PDF]
+  Handlers --> Coop[Cooperation]
   Coop --> Provider[Model provider gateway]
   Provider --> Models[(Model servers<br/>local and remote)]
   Runner --> Scorer[Scoring]

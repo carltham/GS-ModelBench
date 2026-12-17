@@ -8,7 +8,7 @@ Benchmarks of small local LLMs (via Ollama) on concrete tasks, measured on real 
   a request kind and a difficulty level, accurately and fast enough to sit on a router's request
   path? Nine models, 24 labelled prompts, four context sizes. Method in
   [`how-we-test.md`](classifier-evaluation/how-we-test.md), conclusion in
-  [`conclusion-2026-11-14.md`](classifier-evaluation/classifier-evaluation-results/conclusion-2026-11-14.md).
+  [`conclusion-2026-11-14.md`](results/classifier/conclusion-2026-11-14.md).
 
 ## Requirements
 

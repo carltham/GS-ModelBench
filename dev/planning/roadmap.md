@@ -2,6 +2,15 @@
 
 Milestones in order. Each one ends with a usable state and a release.
 
+## Before M0 — Baseline on the reference machine
+**Deliverables**
+- The classifier study run with the current scripts on the reference machine: the current 150
+  cases, context 2048, 4096, 8192 and 16384, nine models, three repeats.
+- No change to the scripts or the prompts file.
+
+**Done when** the four runs are complete in `classifier-evaluation/classifier-evaluation-results/`
+and nothing else in `classifier-evaluation/` has changed.
+
 ## M0 — Foundation (`0.1.0`)
 **Deliverables**
 - npm workspace with the layout in [technology.md](technology.md). Empty packages build.

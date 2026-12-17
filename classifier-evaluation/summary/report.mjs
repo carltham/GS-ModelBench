@@ -3,7 +3,7 @@ export function buildMarkdown({ rows, byModel, settings, charts, today }) {
   const md = [
     `# Classifier evaluation — summary of all runs (${today})`,
     "",
-    "Built from every `classifications-*.json` in this folder by `../build-classifier-summary.mjs`. 24 prompts × 3 repeats = 72 calls per model per run. Each chart shows every model run (model + test date) on one shared scale so models can be compared directly.",
+    "Built from every `classifications-*.json` in this folder by `../../classifier-evaluation/build-classifier-summary.mjs`. 24 prompts × 3 repeats = 72 calls per model per run. Each chart shows every model run (model + test date) on one shared scale so models can be compared directly.",
     "",
   ];
 
@@ -40,7 +40,7 @@ export function buildMarkdown({ rows, byModel, settings, charts, today }) {
     "",
     "Rules the project owner gave for these reports:",
     "",
-    "- The results folder is called `classifier-evaluation-results`.",
+    "- The results folder is `results/classifier/`.",
     '- JSON files are named `classifications-<test start>.json` and contain a top-level `"tested"` field with the test start date and time.',
     "- Report files are named `classifications-<date>.md`; the date, filename and contents must agree with the run's `tested` date.",
     "- Every report names its source JSON in a `Source:` line.",

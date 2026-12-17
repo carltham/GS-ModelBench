@@ -1,0 +1,104 @@
+# User message history
+
+Verbatim messages sent by the user in this chat, newest first. Each number is the order in which the message was sent, so 1 is the first message. The pasted usage notice is included as part of the message in which it appeared. At most 100 records are kept; when a new message would exceed that, the oldest records are dropped.
+
+- **241.** `Give me a commit message, 10 rows and copyable`
+- **240.** `Write it`
+- **239.** `For fuck sake, of course you fucking moron`
+- **237.** `Write it`
+- **236.** `Write it`
+- **235.** `yuou decide`
+- **234.** `"a role in each company", - is a new test, later on, right before managing a company's users<br>What is the true internet address for this machine?`
+- **231.** `Committed, next`
+- **230.** `Give me a commit message, 10 rows and copyable`
+- **229.** `Fix them all`
+- **228.** `Write the check file and both fixes`
+- **227.** `now run a new check nr 6 code against the architecture`
+- **226.** `Write both`
+- **225.** `is dev/testing/implementation-plan.md correct?`
+- **224.** `I killed it, continue`
+- **223.** `Finish all of the setup`
+- **222.** `Write it`
+- **221.** `Go ahead`
+- **220.** `Write it`
+- **219.** `Let's roll`
+- **218.** `Are we ready for development?`
+- **217.** `Run dev/checks/1 - 5 after eachother`
+- **216.** `Fix it`
+- **215.** `Run dev/checks/1 - 5 after eachother`
+- **214.** `Give me a commit message, 10 rows and copyable`
+- **213.** `Make it 00-setup`
+- **212.** `Why has Infrastructure and setup no numbers?`
+- **211.** `Write it`
+- **210.** `Change the numbering of the tasks to something like dev/tasks/todo/10-read-the-homepage/T-10-1-without-signing-in-home-shows-the-general-informat-test.md`
+- **209.** `Give me a commit message, 10 rows and copyable`
+- **208.** `make it copyable`
+- **207.** `Write a linkedin post about our architectural job here`
+- **206.** `Write both`
+- **205.** `By step, group verify and done the same way`
+- **204.** `Can the tasks in dev/tasks/todo/ be grouped?`
+- **203.** `Fix it`
+- **202.** `Fix it`
+- **201.** `Write it`
+- **200.** `localhost is no technology, but your formulation is good`<br>`Add a Thor button for signing in Thor`<br>`Moving to done is not automated`
+- **199.** `A finished task moves from dev/tasks/todo/ to dev/tasks/verify/.`
+- **198.** `Superadmin should be named Thor, thor should be able only on localhost and then without password with a button`
+- **197.** `Suggest the fixes for 1 to 3`
+- **196.** `So are we ready for development?`
+- **195.** `Committed, are all tasks playwright tasks?`
+- **194.** `Committed, are all tests playwright tests?`
+- **193.** `Give me a commit message, 10 rows and copyable`
+- **192.** `Run dev/checks/1 - 5 after eachother`
+- **191.** `Run dev/checks/5`
+- **190.** `Run dev/checks/4`
+- **189.** `Run dev/checks/3`
+- **188.** `Run dev/checks/2`
+- **187.** `Fix it`
+- **186.** `Use Mailpit`
+- **185.** `which one is more cumbersome?`
+- **184.** `Can GreenMail be run separately at test or is still Mailpit preferrable ?`
+- **183.** `Technology: the fake mail server isn't named - what is this?`
+- **182.** `Run dev/checks/2`
+- **181.** `Run dev/checks/1`
+- **180.** `Run dev/checks/5.CHECK-DEV.md`
+- **179.** `Fix it`
+- **178.** `Run dev/checks/5.CHECK-DEV.md`
+- **177.** `Run dev/checks/4.CHECK-TESTING.md checks`
+- **176.** `Give me a commit message, 10 rows and copyable`
+- **175.** `perform the split`
+- **174.** `Fix it`
+- **173.** `Run dev/4 checks`
+- **172.** `Fix it`
+- **171.** `Add an Infrastructure section to the test plan`
+- **170.** `Fix it`
+- **169.** `Run dev/4 checks`
+- **168.** `Fix it`
+- **167.** `change the name of check folder to checks`
+- **166.** `Fix it`
+- **165.** `move the check files to a check folder`
+- **164.** `Run dev/3.CHECK-TASKS.md`
+- **163.** `Perfect`
+- **162.** `Write it, include the company table`
+- **161.** `Fix it`
+- **160.** `* Split the test plan`<br>`* split each into one task per part`<br>`Fix it all`
+- **159.** `Run dev/3.CHECK-TASKS.md`
+- **158.** `Write it`
+- **157.** `We need a dev/3.CHECK-TASKS.md`
+- **156.** `Fix it`
+- **155.** `Make a consistency check on planning`
+- **154.** `Make a consistency check on architecture`
+- **153.** `Goo`
+- **152.** `Do it`
+- **151.** `I resetted the dev/planning/testing-plan.md`
+- **150.** `Sorry, the testing pl needs to be back to what testing was There should have been a implementation plan in testing folder`
+- **149.** `Rename it and fix the link`
+- **148.** `possibly implementation plan`
+- **147.** `dev/planning/testing.md should Renamed to testing-plan`
+- **146.** `The tasks should be enough to build the tests from, dev/planning/testing.md should only describe the order of the tasks to be executed`
+- **145.** `Run a dev/3.CHECK-TESTING.md`
+- **144.** `Fix it`
+- **143.** `Sorry, I meant - create a testing check before the dev check`
+- **142.** `create a planning check before the dev check`
+- **138.** `Create a dev check file too`
+- **133.** `Architecture and planning should not at all have an order, the only describes what to do and how to do that, testing is describing in what order`
+- **132.** `Make the necessary preparatory tests for infrastructure before each ticket the test plannig should select ticets for this order already`

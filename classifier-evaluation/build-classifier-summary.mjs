@@ -1,5 +1,5 @@
 // Builds the per-run, per-metric and per-kind SVG charts plus the Markdown summary
-// from every classifications-*.json in classifier-evaluation-results/.
+// from every classifications-*.json in results/classifier/.
 // Usage: node classifier-evaluation/build-classifier-summary.mjs
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";

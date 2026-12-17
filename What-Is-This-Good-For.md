@@ -46,7 +46,7 @@ that:
 
 None of that is visible on a general leaderboard. It decides which model you ship, or whether
 you need a rule-based fallback. Full results are in the
-[conclusion](classifier-evaluation/classifier-evaluation-results/conclusion-2026-11-14.md).
+[conclusion](results/classifier/conclusion-2026-11-14.md).
 
 ## What it is not
 

@@ -52,7 +52,7 @@ creates a new version. Each version has a fingerprint, so a run can prove which 
 ### Case
 One input with its expected answer.
 - **Id:** stable and unique within the dataset.
-- **Input:** the text sent to the model setup.
+- **Input:** the text, image or PDF sent to the model setup.
 - **Reference label:** the one expected answer that model setups are scored against.
 - **Tags:** used to group results, for example `ambiguous`, `real-traffic` or `synthetic`.
 - **Source:** written by hand, or imported from real use.

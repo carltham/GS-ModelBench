@@ -1,5 +1,5 @@
 // Measures latency levers for one Ollama model: context size, output cap, server flags, GPU temperature.
-// Re-implements the method in classifier-evaluation/classifier-evaluation-results/optimisation-levers-2026-11-14.md.
+// Re-implements the method in results/classifier/optimisation-levers-2026-11-14.md.
 //
 // Each leg = one server × one num_ctx × one num_predict:
 //   1. unload the model (keep_alive: 0), record GPU temperature and SM clock
@@ -14,7 +14,7 @@
 //
 // Usage: node scripts/bench-levers.mjs [--model qwen3.5:4b] [--hosts url,url] [--num-ctx 2048,4096,8192,16384]
 //          [--num-predict 60] [--calls 20] [--rounds 1] [--case chat-1] [--cool-to 70] [--dry-run]
-// Writes classifier-evaluation/classifier-evaluation-results/levers-<start time>.json. No dependencies.
+// Writes results/classifier/levers-<start time>.json. No dependencies.
 // Don't run it while an evaluation is running: both share the GPU and distort each other's latency.
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -108,7 +108,7 @@ async function coolDown() {
 }
 
 const started = new Date().toISOString().replace(/[:.]/g, "-");
-const file = join(study, "classifier-evaluation-results", `levers-${started}.json`);
+const file = join(study, "..", "results", "classifier", `levers-${started}.json`);
 await mkdir(dirname(file), { recursive: true });
 const results = [];
 for (const leg of legs) {

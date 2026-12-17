@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const args = process.argv.slice(2);
 const watch = args.includes("--watch");
 const root = args.find((a) => !a.startsWith("--")) ?? join(dirname(fileURLToPath(import.meta.url)), "..", "classifier-evaluation");
-const resultsDir = join(root, "classifier-evaluation-results");
+const resultsDir = join(root, "..", "results", "classifier");
 const settings = JSON.parse(readFileSync(join(root, "classifier-evaluation-settings.json"), "utf8"));
 const cases = JSON.parse(readFileSync(join(root, "classifier-evaluation-prompts.json"), "utf8"));
 const LEVELS = settings.difficultyLevels;

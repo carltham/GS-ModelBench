@@ -10,6 +10,7 @@ parsed and how each field is scored.
 | Classification | One value per field from a fixed list | Exact match. For ordered fields such as difficulty: also within the field's tolerance N, set in the task definition. |
 | Extraction | Fields with free values | Exact match, or a match after normalising case, spacing and formatting. |
 | Free text | Text | Defined by the study, for example contains required facts, or judged against a reference. |
+| Text reading | The text read from an image | Lines that match the reference exactly, character errors per reference character, words not in the reference (misread or invented), and marks for unreadable text. |
 
 The first version needs only **classification**. The others show where the design must leave
 room.

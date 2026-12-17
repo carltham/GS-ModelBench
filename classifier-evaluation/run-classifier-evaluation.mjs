@@ -1,6 +1,6 @@
 // Measures how reliably local Ollama models classify a request into kind + difficulty.
 // Configure defaults in classifier-evaluation-settings.json. CLI: [--models a,b] [--repeats n] [--host url] [--num-ctx n] [--cool-to °C, default 70]
-// Reads classifier-evaluation-prompts.json next to this file; writes ./classifier-evaluation-results/classifications-<start>.json at start and after every case. No dependencies.
+// Reads classifier-evaluation-prompts.json next to this file; writes ../results/classifier/classifications-<start>.json at start and after every case. No dependencies.
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -92,8 +92,9 @@ const pct = (n, d) => (d ? Math.round((100 * n) / d) : 0);
 
 const cases = JSON.parse(await readFile(join(here, "classifier-evaluation-prompts.json"), "utf8"));
 const tested = new Date().toISOString().replace(/[:.]/g, "-");
-await mkdir(join(here, "classifier-evaluation-results"), { recursive: true });
-const file = join(here, "classifier-evaluation-results", `classifications-${tested}.json`);
+const resultsDir = join(here, "..", "results", "classifier");
+await mkdir(resultsDir, { recursive: true });
+const file = join(resultsDir, `classifications-${tested}.json`);
 const report = [];
 // The file exists from the start; `inProgress` shows the model being run and how far it has come.
 const save = (inProgress) => writeFile(file, JSON.stringify({ tested, host, repeats, numCtx, models, inProgress, report }, null, 2));

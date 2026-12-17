@@ -65,7 +65,7 @@ difference between campaigns is attributable to context size.
 
 ## 5. Outputs and naming
 
-- Results folder: `classifier-evaluation-results/`. The name is fixed.
+- Results folder: `results/classifier/`. The name is fixed.
 - One JSON per campaign: `classifications-<tested>.json`, where `tested` is the UTC start time with
   `:` and `.` replaced by `-`. The top-level `tested` field equals the filename suffix.
 - One run report per date: `classifications-<YYYY-MM-DD>.md`. Its date, filename and contents must
